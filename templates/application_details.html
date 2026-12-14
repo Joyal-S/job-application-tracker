@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}{{ application["company_name"] }} - {{ application["job_title"] }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+  <div>
+    <a
+      href="{{ url_for('applications.list_applications') }}"
+      class="text-decoration-none small"
+    >
+      &larr; Back to Applications
+    </a>
+    <h1 class="h2 mt-1 mb-1">{{ application["job_title"] }}</h1>
+    <p class="text-muted mb-0">
+      {{ application["company_name"] }}
+      {% if application["location"] %}
+        &middot; {{ application["location"] }}
+      {% endif %}
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a
+      href="{{ url_for('applications.edit_application', app_id=application['application_id']) }}"
+      class="btn btn-outline-primary"
+    >
+      Edit
+    </a>
+    <form
+      method="post"
+      action="{{ url_for('applications.delete_application', app_id=application['application_id']) }}"
+      class="d-inline"
+    >
+      <button type="submit" class="btn btn-outline-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card border shadow-sm">
+      <div class="card-header bg-white fw-semibold">Application Details</div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-4 text-muted">Status</dt>
+          <dd class="col-sm-8">
+            <span class="badge text-bg-primary">{{ application["status"] }}</span>
+          </dd>
+
+          <dt class="col-sm-4 text-muted">Applied Date</dt>
+          <dd class="col-sm-8">{{ application["applied_date"] }}</dd>
+
+          <dt class="col-sm-4 text-muted">Job Type</dt>
+          <dd class="col-sm-8">{{ application["job_type"] or "—" }}</dd>
+
+          <dt class="col-sm-4 text-muted">Source</dt>
+          <dd class="col-sm-8">{{ application["application_source"] or "—" }}</dd>
+
+          <dt class="col-sm-4 text-muted">Job Link</dt>
+          <dd class="col-sm-8">
+            {% if application["job_link"] %}
+              <a
+                href="{{ application['job_link'] }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ application["job_link"] }}
+              </a>
+            {% else %}
+              —
+            {% endif %}
+          </dd>
+
+          <dt class="col-sm-4 text-muted">Notes</dt>
+          <dd class="col-sm-8 mb-0">{{ application["notes"] or "—" }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border shadow-sm">
+      <div class="card-header bg-white fw-semibold">Status History</div>
+      <ul class="list-group list-group-flush">
+        {% for entry in history %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="badge text-bg-secondary">{{ entry["status"] }}</span>
+            <span class="text-muted small">{{ entry["changed_at"] }}</span>
+          </li>
+        {% else %}
+          <li class="list-group-item text-muted">
+            No status history recorded yet.
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section class="card border shadow-sm mt-4">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">Interview Rounds</span>
+    <a
+      href="{{ url_for('interviews.create_interview', app_id=application['application_id']) }}"
+      class="btn btn-sm btn-primary"
+    >
+      + Add Interview Round
+    </a>
+  </div>
+  {% if interviews %}
+    <ul class="list-group list-group-flush">
+      {% for round_item in interviews %}
+        <li class="list-group-item py-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div>
+              <h2 class="h6 mb-1">
+                {{ round_item["round_name"] }}
+                {% if round_item["mode"] %}
+                  <span class="badge text-bg-info ms-1">{{ round_item["mode"] }}</span>
+                {% endif %}
+              </h2>
+              <p class="text-muted small mb-2">
+                Scheduled: {{ round_item["scheduled_at"] }}
+              </p>
+              {% if round_item["preparation_notes"] %}
+                <p class="small mb-1">
+                  <strong>Prep Notes:</strong> {{ round_item["preparation_notes"] }}
+                </p>
+              {% endif %}
+              {% if round_item["interview_questions"] %}
+                <p class="small mb-1">
+                  <strong>Questions:</strong> {{ round_item["interview_questions"] }}
+                </p>
+              {% endif %}
+              {% if round_item["feedback"] %}
+                <p class="small mb-0">
+                  <strong>Feedback:</strong> {{ round_item["feedback"] }}
+                </p>
+              {% endif %}
+            </div>
+            <div class="d-flex gap-2">
+              <a
+                href="{{ url_for('interviews.edit_interview', interview_id=round_item['interview_id']) }}"
+                class="btn btn-sm btn-outline-secondary"
+              >
+                Edit
+              </a>
+              <form
+                method="post"
+                action="{{ url_for('interviews.delete_interview', interview_id=round_item['interview_id']) }}"
+                class="d-inline"
+              >
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="card-body text-muted">
+      No interview rounds recorded for this application yet.
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

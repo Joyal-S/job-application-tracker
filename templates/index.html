@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} - Home{% endblock %}
+
+{% block content %}
+<div class="p-4 mb-4 bg-white rounded-3 border shadow-sm">
+  <h1 class="h2 mb-2">{{ app_name }}</h1>
+  <p class="text-muted mb-0">{{ tagline }}</p>
+</div>
+
+<section class="card border shadow-sm">
+  <div class="card-header bg-white fw-semibold">
+    Sample Target Roles (Rendered via Jinja2)
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for role in target_roles %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>
+          <span class="text-muted me-2">{{ loop.index }}.</span>
+          <strong>{{ role.title }}</strong>
+        </span>
+        <span class="badge text-bg-primary">{{ role.focus }}</span>
+      </li>
+    {% else %}
+      <li class="list-group-item text-muted">
+        No target roles configured yet.
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
