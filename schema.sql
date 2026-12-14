@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS applications (
     applied_date TEXT NOT NULL,
     job_link TEXT,
     application_source TEXT,
-    status TEXT NOT NULL DEFAULT 'Applied',
+    status TEXT NOT NULL DEFAULT 'Applied'
+        CHECK (status IN ('Applied', 'Under Review', 'Interview', 'Offer', 'Rejected', 'Withdrawn')),
     notes TEXT,
     FOREIGN KEY (user_id) REFERENCES users (user_id)
 );
@@ -37,7 +38,8 @@ CREATE TABLE IF NOT EXISTS interviews (
 CREATE TABLE IF NOT EXISTS status_history (
     history_id INTEGER PRIMARY KEY AUTOINCREMENT,
     application_id INTEGER NOT NULL,
-    status TEXT NOT NULL,
+    status TEXT NOT NULL
+        CHECK (status IN ('Applied', 'Under Review', 'Interview', 'Offer', 'Rejected', 'Withdrawn')),
     changed_at TEXT NOT NULL,
     FOREIGN KEY (application_id) REFERENCES applications (application_id) ON DELETE CASCADE
 );

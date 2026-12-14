@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+{% from "components/status_badge.html" import status_badge %}
+
+{% block title %}Dashboard - JobTracker{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Welcome back, {{ g.user["username"] }}</h1>
+    <p class="text-muted small mb-0">
+      Here is your job search summary, recent applications, and upcoming interviews.
+    </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a
+      href="{{ url_for('dashboard.analytics') }}"
+      class="btn btn-outline-secondary btn-sm px-3"
+    >
+      <i class="bi bi-bar-chart me-1"></i>View Analytics
+    </a>
+    <a
+      href="{{ url_for('applications.create_application') }}"
+      class="btn btn-primary btn-sm px-3"
+    >
+      <i class="bi bi-plus-lg me-1"></i>Add Application
+    </a>
+  </div>
+</div>
+
+{# Overview KPI Cards #}
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="saas-card saas-card-interactive p-3 h-100 d-flex align-items-center gap-3">
+      <span class="stat-icon stat-icon-blue">
+        <i class="bi bi-briefcase-fill"></i>
+      </span>
+      <div>
+        <div class="text-muted small">Total Applications</div>
+        <div class="fs-3 fw-bold lh-sm">{{ summary["total_applications"] }}</div>
+        <div class="text-muted" style="font-size: 0.72rem;">
+          All tracked roles
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="saas-card saas-card-interactive p-3 h-100 d-flex align-items-center gap-3">
+      <span class="stat-icon stat-icon-amber">
+        <i class="bi bi-hourglass-split"></i>
+      </span>
+      <div>
+        <div class="text-muted small">Pending Applications</div>
+        <div class="fs-3 fw-bold lh-sm">{{ summary["pending_applications"] }}</div>
+        <div class="text-muted" style="font-size: 0.72rem;">
+          In active pipeline
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="saas-card saas-card-interactive p-3 h-100 d-flex align-items-center gap-3">
+      <span class="stat-icon stat-icon-purple">
+        <i class="bi bi-calendar2-check-fill"></i>
+      </span>
+      <div>
+        <div class="text-muted small">Interviews</div>
+        <div class="fs-3 fw-bold lh-sm">{{ summary["total_interviews"] }}</div>
+        <div class="text-muted" style="font-size: 0.72rem;">
+          {{ summary["upcoming_interviews"] }} upcoming
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="saas-card saas-card-interactive p-3 h-100 d-flex align-items-center gap-3">
+      <span class="stat-icon stat-icon-green">
+        <i class="bi bi-trophy-fill"></i>
+      </span>
+      <div>
+        <div class="text-muted small">Offers Received</div>
+        <div class="fs-3 fw-bold lh-sm">{{ summary["offers_received"] }}</div>
+        <div class="text-muted" style="font-size: 0.72rem;">
+          {{ summary["offer_success_rate"] }}% offer rate
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if summary["total_applications"] == 0 %}
+  <div class="saas-card p-5 text-center mb-4">
+    <div class="empty-state-icon mx-auto">
+      <i class="bi bi-briefcase"></i>
+    </div>
+    <h2 class="h5 fw-semibold mb-2">You haven't added any applications yet.</h2>
+    <p class="text-muted small mx-auto mb-4" style="max-width: 440px;">
+      Add your first job application to track status updates, schedule interview
+      rounds, and unlock real search analytics.
+    </p>
+    <a
+      href="{{ url_for('applications.create_application') }}"
+      class="btn btn-primary px-4"
+    >
+      <i class="bi bi-plus-lg me-1"></i>Add Your First Application
+    </a>
+  </div>
+{% endif %}
+
+<div class="row g-4">
+  {# Recent Applications #}
+  <div class="col-xl-7">
+    <section class="saas-card h-100">
+      <div class="saas-card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Recent Applications</span>
+        <div class="d-flex gap-2">
+          <a
+            href="{{ url_for('applications.list_applications') }}"
+            class="btn btn-outline-secondary btn-sm"
+          >
+            View All
+          </a>
+          <a
+            href="{{ url_for('applications.create_application') }}"
+            class="btn btn-primary btn-sm"
+          >
+            + Add Application
+          </a>
+        </div>
+      </div>
+
+      {% if recent_applications %}
+        <div class="table-responsive">
+          <table class="table saas-table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Job Position</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app_item in recent_applications %}
+                <tr>
+                  <td class="fw-semibold">{{ app_item["company_name"] }}</td>
+                  <td>
+                    <a
+                      href="{{ url_for('applications.application_details', app_id=app_item['application_id']) }}"
+                      class="text-decoration-none fw-medium text-dark"
+                    >
+                      {{ app_item["job_title"] }}
+                    </a>
+                  </td>
+                  <td class="text-muted small">{{ app_item["applied_date"] }}</td>
+                  <td>{{ status_badge(app_item["status"]) }}</td>
+                  <td class="text-end text-nowrap">
+                    <a
+                      href="{{ url_for('applications.application_details', app_id=app_item['application_id']) }}"
+                      class="btn btn-sm btn-light border"
+                      title="View details"
+                    >
+                      View
+                    </a>
+                    <a
+                      href="{{ url_for('applications.edit_application', app_id=app_item['application_id']) }}"
+                      class="btn btn-sm btn-light border"
+                      title="Edit application"
+                    >
+                      Edit
+                    </a>
+                    <form
+                      method="post"
+                      action="{{ url_for('applications.delete_application', app_id=app_item['application_id']) }}"
+                      class="d-inline"
+                      data-confirm="Delete {{ app_item['company_name'] }} — {{ app_item['job_title'] }}? This will also remove its status history and interview rounds."
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <button
+                        type="submit"
+                        class="btn btn-sm btn-outline-danger"
+                        title="Delete application"
+                      >
+                        Delete
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="p-4 text-center">
+          <p class="text-muted small mb-3">
+            You haven't added any applications yet.
+          </p>
+          <a
+            href="{{ url_for('applications.create_application') }}"
+            class="btn btn-outline-primary btn-sm"
+          >
+            Add Your First Application
+          </a>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+
+  {# Right Column: Status Overview + Upcoming Interviews #}
+  <div class="col-xl-5 d-flex flex-column gap-4">
+    <section class="saas-card">
+      <div class="saas-card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Application Status Overview</span>
+        <a
+          href="{{ url_for('dashboard.analytics') }}"
+          class="small text-decoration-none fw-medium"
+        >
+          Full Analytics &rarr;
+        </a>
+      </div>
+      <div class="p-3 p-md-4">
+        {% if status_distribution %}
+          <div class="d-flex flex-column gap-3">
+            {% for item in status_distribution %}
+              <div>
+                <div class="d-flex justify-content-between align-items-center small mb-1">
+                  <span>{{ status_badge(item["status"]) }}</span>
+                  <span class="text-muted fw-medium">
+                    {{ item["count"] }} ({{ item["percent"] }}%)
+                  </span>
+                </div>
+                <div class="progress saas-progress">
+                  <div
+                    class="progress-bar"
+                    role="progressbar"
+                    style="width: {{ item['percent'] }}%;"
+                    aria-valuenow="{{ item['percent'] }}"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted small mb-0 text-center py-2">
+            Status distribution will appear once you add applications.
+          </p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="saas-card">
+      <div class="saas-card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Upcoming Interviews</span>
+        <a
+          href="{{ url_for('interviews.list_interviews') }}"
+          class="small text-decoration-none fw-medium"
+        >
+          All Interviews &rarr;
+        </a>
+      </div>
+
+      {% if upcoming_interview_list %}
+        <div class="list-group list-group-flush">
+          {% for item in upcoming_interview_list %}
+            <a
+              href="{{ url_for('interviews.interview_details', interview_id=item['interview_id']) }}"
+              class="list-group-item list-group-item-action px-3 py-3"
+            >
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="fw-semibold small text-dark">
+                    {{ item["company_name"] }} &mdash; {{ item["job_title"] }}
+                  </div>
+                  <div class="text-muted small">
+                    {{ item["round_name"] }}
+                    {% if item["mode"] %}
+                      &middot; {{ item["mode"] }}
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="text-end flex-shrink-0">
+                  <div class="fw-semibold small text-primary">
+                    {{ item["scheduled_at"][:10] }}
+                  </div>
+                  <div class="text-muted" style="font-size: 0.75rem;">
+                    {{ item["scheduled_at"][11:] }}
+                  </div>
+                </div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="p-4 text-center">
+          <div class="empty-state-icon mx-auto mb-2" style="width: 44px; height: 44px; font-size: 1.15rem;">
+            <i class="bi bi-calendar2"></i>
+          </div>
+          <p class="text-muted small mb-3">No upcoming interviews.</p>
+          <a
+            href="{{ url_for('applications.list_applications') }}"
+            class="btn btn-outline-secondary btn-sm"
+          >
+            View Applications
+          </a>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

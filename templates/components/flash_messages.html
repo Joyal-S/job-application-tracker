@@ -1,0 +1,29 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="mb-3">
+      {% for category, message in messages %}
+        <div
+          class="alert alert-{{ category }} alert-dismissible fade show border-0 shadow-sm d-flex align-items-center gap-2"
+          role="alert"
+        >
+          {% if category == 'success' %}
+            <i class="bi bi-check-circle-fill"></i>
+          {% elif category == 'danger' %}
+            <i class="bi bi-exclamation-triangle-fill"></i>
+          {% elif category == 'warning' %}
+            <i class="bi bi-exclamation-circle-fill"></i>
+          {% else %}
+            <i class="bi bi-info-circle-fill"></i>
+          {% endif %}
+          <span class="flex-grow-1">{{ message }}</span>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close"
+          ></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}

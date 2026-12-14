@@ -14,18 +14,11 @@ from flask import (
 )
 
 import db
+from db import VALID_APPLICATION_STATUSES as VALID_STATUSES
 from routes.auth import login_required
 
 applications_bp = Blueprint("applications", __name__)
 
-VALID_STATUSES = (
-    "Applied",
-    "Under Review",
-    "Interview",
-    "Offer",
-    "Rejected",
-    "Withdrawn",
-)
 JOB_TYPES = (
     "Full-time",
     "Part-time",
@@ -34,6 +27,11 @@ JOB_TYPES = (
     "Freelance",
 )
 ISO_DATE_REGEX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _escape_like(value: str) -> str:
+    """Escape SQLite LIKE wildcard characters (\\, %, _) for literal substring search."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
 def get_owned_application(app_id: int):
@@ -115,9 +113,15 @@ def list_applications():
     params: list[object] = [g.user["user_id"]]
 
     if search:
-        like_term = f"%{search}%"
-        query += " AND (company_name LIKE ? OR job_title LIKE ?)"
-        params.extend([like_term, like_term])
+        like_term = f"%{_escape_like(search)}%"
+        query += (
+            " AND ("
+            "company_name LIKE ? ESCAPE '\\' "
+            "OR job_title LIKE ? ESCAPE '\\' "
+            "OR COALESCE(location, '') LIKE ? ESCAPE '\\'"
+            ")"
+        )
+        params.extend([like_term, like_term, like_term])
 
     if status_filter in VALID_STATUSES:
         query += " AND status = ?"
@@ -127,7 +131,7 @@ def list_applications():
 
     applications = db.get_db().execute(query, params).fetchall()
     return render_template(
-        "applications.html",
+        "applications/index.html",
         applications=applications,
         search=search,
         status_filter=status_filter,
@@ -145,7 +149,7 @@ def create_application():
             flash(error, "danger")
             return (
                 render_template(
-                    "add_application.html",
+                    "applications/add.html",
                     form_data=form_data,
                     statuses=VALID_STATUSES,
                     job_types=JOB_TYPES,
@@ -192,7 +196,7 @@ def create_application():
 
     default_data = {"applied_date": db.today_iso(), "status": "Applied"}
     return render_template(
-        "add_application.html",
+        "applications/add.html",
         form_data=default_data,
         statuses=VALID_STATUSES,
         job_types=JOB_TYPES,
@@ -225,7 +229,7 @@ def application_details(app_id: int):
         (app_id,),
     ).fetchall()
     return render_template(
-        "application_details.html",
+        "applications/details.html",
         application=application,
         history=history,
         interviews=interviews,
@@ -244,7 +248,7 @@ def edit_application(app_id: int):
             flash(error, "danger")
             return (
                 render_template(
-                    "edit_application.html",
+                    "applications/edit.html",
                     application=application,
                     form_data=form_data,
                     statuses=VALID_STATUSES,
@@ -293,7 +297,7 @@ def edit_application(app_id: int):
         )
 
     return render_template(
-        "edit_application.html",
+        "applications/edit.html",
         application=application,
         form_data=application,
         statuses=VALID_STATUSES,

@@ -118,9 +118,20 @@ def list_interviews():
     ).fetchall()
 
     return render_template(
-        "interviews.html",
+        "interviews/index.html",
         upcoming_interviews=upcoming_interviews,
         past_interviews=past_interviews,
+    )
+
+
+@interviews_bp.get("/interviews/<int:interview_id>")
+@login_required
+def interview_details(interview_id: int):
+    """Show interview details, preparation notes, questions, and feedback."""
+    interview = _get_owned_interview(interview_id)
+    return render_template(
+        "interviews/details.html",
+        interview=interview,
     )
 
 
@@ -138,7 +149,7 @@ def create_interview(app_id: int):
             flash(error, "danger")
             return (
                 render_template(
-                    "add_interview.html",
+                    "interviews/add.html",
                     application=application,
                     form_data=form_data,
                     modes=INTERVIEW_MODES,
@@ -173,7 +184,7 @@ def create_interview(app_id: int):
 
     default_data = {"scheduled_at": f"{db.today_iso()} 10:00"}
     return render_template(
-        "add_interview.html",
+        "interviews/add.html",
         application=application,
         form_data=default_data,
         modes=INTERVIEW_MODES,
@@ -192,7 +203,7 @@ def edit_interview(interview_id: int):
             flash(error, "danger")
             return (
                 render_template(
-                    "edit_interview.html",
+                    "interviews/edit.html",
                     interview=interview,
                     form_data=form_data,
                     modes=INTERVIEW_MODES,
@@ -229,7 +240,7 @@ def edit_interview(interview_id: int):
         )
 
     return render_template(
-        "edit_interview.html",
+        "interviews/edit.html",
         interview=interview,
         form_data=interview,
         modes=INTERVIEW_MODES,

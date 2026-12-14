@@ -1,3 +1,419 @@
+:root {
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --navy-950: #0b1120;
+  --navy-900: #0f172a;
+  --navy-800: #1e293b;
+  --navy-700: #334155;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: #e2e8f0;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-50: #eff6ff;
+}
+
 body {
-  background-color: #f8f9fa;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Buttons */
+.btn {
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--blue-600);
+  border-color: var(--blue-600);
+  font-weight: 500;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--blue-700);
+  border-color: var(--blue-700);
+}
+
+.btn-outline-primary {
+  color: var(--blue-600);
+  border-color: var(--blue-600);
+  font-weight: 500;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--blue-600);
+  border-color: var(--blue-600);
+}
+
+/* Cards & Surfaces */
+.saas-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.saas-card-interactive:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.saas-card-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem 1.25rem;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.stat-icon-blue {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.stat-icon-amber {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.stat-icon-purple {
+  background-color: #f3e8ff;
+  color: #7e22ce;
+}
+
+.stat-icon-green {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.stat-icon-red {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.stat-icon-slate {
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+/* Semantic Status Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.68rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.badge-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  margin-right: 0.4rem;
+  opacity: 0.85;
+}
+
+.badge-status-applied {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-status-under-review {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-status-interview {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+}
+
+.badge-status-offer {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-status-rejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-status-withdrawn {
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+/* Authenticated App Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  background-color: var(--navy-900);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--navy-800);
+}
+
+.app-sidebar-offcanvas {
+  width: 260px !important;
+  background-color: var(--navy-900);
+  color: #e2e8f0;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.15rem 1.25rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--blue-600);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.sidebar-nav {
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-grow: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sidebar-link:hover {
+  background-color: var(--navy-800);
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background-color: var(--blue-600);
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  padding: 0.9rem 0.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.app-workspace {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  height: 64px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.app-content {
+  padding: 1.5rem;
+  flex-grow: 1;
+}
+
+@media (max-width: 575.98px) {
+  .app-topbar {
+    padding: 0 1rem;
+  }
+  .app-content {
+    padding: 1rem;
+  }
+}
+
+/* Tables */
+.saas-table thead th {
+  background-color: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.saas-table tbody td {
+  padding: 0.85rem 1rem;
+  border-color: var(--border-subtle);
+  vertical-align: middle;
+}
+
+.saas-table.table-hover tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.chart-container {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* Status History Timeline */
+.timeline-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-left: 2px solid var(--border-subtle);
+  margin-left: 0.4rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -6px;
+  top: 0.25rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--blue-600);
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+
+/* Empty States */
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: var(--blue-50);
+  color: var(--blue-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Public Landing & Auth */
+.public-navbar {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-section {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-preview-shell {
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.hero-preview-sidebar {
+  background-color: var(--navy-900);
+  color: #cbd5e1;
+}
+
+.step-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--blue-50);
+  color: var(--blue-600);
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-wrapper {
+  min-height: calc(100vh - 65px);
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* Progress bars */
+.saas-progress {
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 9999px;
+}
+
+.saas-progress .progress-bar {
+  background-color: var(--blue-600);
+  border-radius: 9999px;
 }

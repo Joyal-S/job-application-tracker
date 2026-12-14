@@ -11,17 +11,24 @@ __pycache__/
 # Environment variables & secrets
 .env
 .env.*
+!.env.example
 
 # Local SQLite databases
 *.db
 *.sqlite
 *.sqlite3
 
-# Flask instance & pytest artifacts
+# Flask instance, logs & pytest artifacts
 instance/
 .pytest_cache/
 .coverage
 htmlcov/
+*.log
+
+# Build & distributable archives
+build/
+dist/
+*.zip
 
 # OS & editor files
 .vscode/

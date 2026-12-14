@@ -1,44 +1,85 @@
 {% extends "base.html" %}
 
-{% block title %}Log In - Job Application Tracker{% endblock %}
+{% block title %}Log In - JobTracker{% endblock %}
 
-{% block content %}
-<div class="row justify-content-center">
-  <div class="col-md-6 col-lg-5">
-    <div class="card border shadow-sm">
-      <div class="card-body p-4">
-        <h1 class="h3 mb-3">Log In</h1>
-        <form method="post" action="{{ url_for('auth.login') }}">
-          <input type="hidden" name="next" value="{{ next_url|default('') }}" />
-          <div class="mb-3">
-            <label for="email" class="form-label">Email address</label>
-            <input
-              type="email"
-              class="form-control"
-              id="email"
-              name="email"
-              value="{{ email|default('') }}"
-              required
-            />
+{% block public_outer %}
+<div class="auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-7 col-lg-5 col-xl-4">
+        {% include "components/flash_messages.html" %}
+        <div class="saas-card p-4 p-md-4">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center brand-mark mb-3" style="width: 44px; height: 44px; font-size: 1.25rem;">
+              <i class="bi bi-briefcase-fill"></i>
+            </div>
+            <h1 class="h4 fw-bold mb-1">Welcome back</h1>
+            <p class="text-muted small mb-0">
+              Sign in to your JobTracker workspace to continue.
+            </p>
           </div>
-          <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input
-              type="password"
-              class="form-control"
-              id="password"
-              name="password"
-              required
-            />
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Log In</button>
-        </form>
-        <p class="text-muted small text-center mt-3 mb-0">
-          Need an account?
-          <a href="{{ url_for('auth.register') }}">Register</a>
-        </p>
+
+          <form method="post" action="{{ url_for('auth.login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <input type="hidden" name="next" value="{{ next_url|default('') }}" />
+
+            <div class="mb-3">
+              <label for="email" class="form-label small fw-semibold">
+                Email address
+              </label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                value="{{ email|default('') }}"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="mb-4">
+              <label for="password" class="form-label small fw-semibold">
+                Password
+              </label>
+              <div class="input-group">
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  class="btn btn-outline-secondary"
+                  type="button"
+                  data-toggle-password="password"
+                  aria-label="Show password"
+                >
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2">
+              Log In
+            </button>
+          </form>
+
+          <p class="text-muted small text-center mt-4 mb-0">
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}" class="fw-semibold text-decoration-none">
+              Create an account
+            </a>
+          </p>
+        </div>
       </div>
     </div>
   </div>
 </div>
 {% endblock %}
+{% block content %}{% endblock %}
+{% block footer %}{% endblock %}

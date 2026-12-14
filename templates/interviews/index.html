@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Interviews - JobTracker{% endblock %}
+{% block page_title %}Interviews{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Interviews</h1>
+    <p class="text-muted small mb-0">
+      Manage upcoming interview rounds, preparation notes, and past outcomes.
+    </p>
+  </div>
+  <a
+    href="{{ url_for('applications.list_applications') }}"
+    class="btn btn-outline-primary btn-sm px-3"
+  >
+    <i class="bi bi-kanban me-1"></i>View Applications
+  </a>
+</div>
+
+<section class="saas-card mb-4">
+  <div class="saas-card-header d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">Upcoming Interviews</span>
+    <span class="badge rounded-pill badge-status-interview">
+      {{ upcoming_interviews|length }} scheduled
+    </span>
+  </div>
+
+  {% if upcoming_interviews %}
+    <div class="table-responsive">
+      <table class="table saas-table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Company &amp; Job Title</th>
+            <th>Round</th>
+            <th>Mode</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in upcoming_interviews %}
+            <tr>
+              <td class="text-nowrap">
+                <div class="fw-semibold small text-primary">
+                  {{ item["scheduled_at"][:10] }}
+                </div>
+                <div class="text-muted small">{{ item["scheduled_at"][11:] }}</div>
+              </td>
+              <td>
+                <a
+                  href="{{ url_for('applications.application_details', app_id=item['application_id']) }}"
+                  class="text-decoration-none fw-medium text-dark"
+                >
+                  {{ item["company_name"] }} &mdash; {{ item["job_title"] }}
+                </a>
+              </td>
+              <td class="fw-medium">{{ item["round_name"] }}</td>
+              <td>
+                <span class="badge rounded-pill text-bg-light border text-dark">
+                  {{ item["mode"] or "—" }}
+                </span>
+              </td>
+              <td class="text-end text-nowrap">
+                <a
+                  href="{{ url_for('interviews.interview_details', interview_id=item['interview_id']) }}"
+                  class="btn btn-sm btn-light border"
+                >
+                  Prep Notes
+                </a>
+                <a
+                  href="{{ url_for('interviews.edit_interview', interview_id=item['interview_id']) }}"
+                  class="btn btn-sm btn-light border"
+                >
+                  Edit
+                </a>
+                <form
+                  method="post"
+                  action="{{ url_for('interviews.delete_interview', interview_id=item['interview_id']) }}"
+                  class="d-inline"
+                  data-confirm="Delete interview round '{{ item['round_name'] }}' for {{ item['company_name'] }}?"
+                >
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger">
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="p-5 text-center">
+      <div class="empty-state-icon mx-auto">
+        <i class="bi bi-calendar2-check"></i>
+      </div>
+      <h2 class="h6 fw-semibold mb-1">No upcoming interviews.</h2>
+      <p class="text-muted small mb-3">
+        Open any job application to schedule an upcoming interview round.
+      </p>
+      <a
+        href="{{ url_for('applications.list_applications') }}"
+        class="btn btn-outline-primary btn-sm px-3"
+      >
+        View Applications
+      </a>
+    </div>
+  {% endif %}
+</section>
+
+<section class="saas-card">
+  <div class="saas-card-header d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">Past Interviews</span>
+    <span class="text-muted small">{{ past_interviews|length }} completed</span>
+  </div>
+
+  {% if past_interviews %}
+    <div class="table-responsive">
+      <table class="table saas-table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Company &amp; Job Title</th>
+            <th>Round</th>
+            <th>Mode</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in past_interviews %}
+            <tr>
+              <td class="text-muted small text-nowrap">{{ item["scheduled_at"] }}</td>
+              <td>
+                <a
+                  href="{{ url_for('applications.application_details', app_id=item['application_id']) }}"
+                  class="text-decoration-none fw-medium text-dark"
+                >
+                  {{ item["company_name"] }} &mdash; {{ item["job_title"] }}
+                </a>
+              </td>
+              <td>{{ item["round_name"] }}</td>
+              <td>
+                <span class="badge rounded-pill text-bg-light border text-dark">
+                  {{ item["mode"] or "—" }}
+                </span>
+              </td>
+              <td class="text-end text-nowrap">
+                <a
+                  href="{{ url_for('interviews.interview_details', interview_id=item['interview_id']) }}"
+                  class="btn btn-sm btn-light border"
+                >
+                  Prep Notes
+                </a>
+                <a
+                  href="{{ url_for('interviews.edit_interview', interview_id=item['interview_id']) }}"
+                  class="btn btn-sm btn-light border"
+                >
+                  Edit
+                </a>
+                <form
+                  method="post"
+                  action="{{ url_for('interviews.delete_interview', interview_id=item['interview_id']) }}"
+                  class="d-inline"
+                  data-confirm="Delete interview round '{{ item['round_name'] }}' for {{ item['company_name'] }}?"
+                >
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger">
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="p-4 text-center text-muted small">
+      No past interviews recorded yet.
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

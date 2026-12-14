@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Application - JobTracker{% endblock %}
+{% block page_title %}Edit Application{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9 col-xl-8">
+    <div class="mb-3">
+      <a
+        href="{{ url_for('applications.application_details', app_id=application['application_id']) }}"
+        class="text-decoration-none small text-muted"
+      >
+        <i class="bi bi-arrow-left me-1"></i>Back to Application Details
+      </a>
+    </div>
+
+    <div class="saas-card p-4 p-md-4">
+      <h1 class="h4 fw-bold mb-1">
+        Edit: {{ application["company_name"] }} &mdash; {{ application["job_title"] }}
+      </h1>
+      <p class="text-muted small mb-4">
+        Changing the status will automatically add a new entry to the status history timeline.
+      </p>
+
+      <form
+        method="post"
+        action="{{ url_for('applications.edit_application', app_id=application['application_id']) }}"
+      >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        {% include "applications/_form.html" %}
+
+        <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+          <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check2 me-1"></i>Update Application
+          </button>
+          <a
+            href="{{ url_for('applications.application_details', app_id=application['application_id']) }}"
+            class="btn btn-outline-secondary px-3"
+          >
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

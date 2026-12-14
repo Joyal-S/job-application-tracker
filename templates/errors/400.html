@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Bad Request (400) - JobTracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-7 col-lg-5">
+    <div class="saas-card text-center p-5">
+      <div class="empty-state-icon mx-auto" style="background-color: #fef3c7; color: #b45309;">
+        <i class="bi bi-shield-exclamation"></i>
+      </div>
+      <div class="text-muted small fw-semibold text-uppercase mb-1">Error 400</div>
+      <h1 class="h4 fw-bold mb-2">Bad Request</h1>
+      <p class="text-muted small mb-4">
+        {{ error_message or "Your request could not be processed. Please refresh the page and try again." }}
+      </p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="{{ url_for('home') }}" class="btn btn-primary btn-sm px-3">
+          Return Home
+        </a>
+        {% if g.user %}
+          <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-outline-secondary btn-sm px-3">
+            Go to Dashboard
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

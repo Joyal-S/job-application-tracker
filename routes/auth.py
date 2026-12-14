@@ -21,7 +21,10 @@ auth_bp = Blueprint("auth", __name__)
 
 EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 MIN_USERNAME_LENGTH = 2
+MAX_USERNAME_LENGTH = 50
+MAX_EMAIL_LENGTH = 254
 MIN_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 128
 
 
 def _get_safe_next_url(next_url: str | None) -> str:
@@ -36,7 +39,7 @@ def _get_safe_next_url(next_url: str | None) -> str:
             and "\\" not in next_url
         ):
             return next_url
-    return url_for("home")
+    return url_for("dashboard.dashboard")
 
 
 @auth_bp.before_app_request
@@ -84,14 +87,17 @@ def register():
         username = request.form.get("username", "").strip()
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password")
 
         error = None
-        if len(username) < MIN_USERNAME_LENGTH:
-            error = f"Username must be at least {MIN_USERNAME_LENGTH} characters."
-        elif not EMAIL_REGEX.match(email):
+        if len(username) < MIN_USERNAME_LENGTH or len(username) > MAX_USERNAME_LENGTH:
+            error = f"Username must be between {MIN_USERNAME_LENGTH} and {MAX_USERNAME_LENGTH} characters."
+        elif len(email) > MAX_EMAIL_LENGTH or not EMAIL_REGEX.match(email):
             error = "Please enter a valid email address."
-        elif len(password) < MIN_PASSWORD_LENGTH:
-            error = f"Password must be at least {MIN_PASSWORD_LENGTH} characters."
+        elif len(password) < MIN_PASSWORD_LENGTH or len(password) > MAX_PASSWORD_LENGTH:
+            error = f"Password must be between {MIN_PASSWORD_LENGTH} and {MAX_PASSWORD_LENGTH} characters."
+        elif confirm_password is not None and confirm_password != password:
+            error = "Passwords do not match."
 
         if error is not None:
             flash(error, "danger")

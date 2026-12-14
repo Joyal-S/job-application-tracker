@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% from "components/status_badge.html" import status_badge %}
+
+{% block title %}My Applications - JobTracker{% endblock %}
+{% block page_title %}My Applications{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">My Applications</h1>
+    <p class="text-muted small mb-0">
+      Search, filter, and manage every role in your job search pipeline.
+    </p>
+  </div>
+  <a
+    href="{{ url_for('applications.create_application') }}"
+    class="btn btn-primary btn-sm px-3"
+  >
+    <i class="bi bi-plus-lg me-1"></i>Add Application
+  </a>
+</div>
+
+<form
+  method="get"
+  action="{{ url_for('applications.list_applications') }}"
+  class="saas-card p-3 mb-4"
+>
+  <div class="row g-2 align-items-end">
+    <div class="col-md-6">
+      <label for="q" class="form-label small fw-medium text-muted mb-1">
+        Search Company, Role, or Location
+      </label>
+      <div class="input-group">
+        <span class="input-group-text bg-white text-muted">
+          <i class="bi bi-search"></i>
+        </span>
+        <input
+          type="search"
+          class="form-control"
+          id="q"
+          name="q"
+          placeholder="e.g. Acme, Backend Developer, Remote"
+          value="{{ search }}"
+        />
+      </div>
+    </div>
+    <div class="col-md-3">
+      <label for="status" class="form-label small fw-medium text-muted mb-1">
+        Status
+      </label>
+      <select class="form-select" id="status" name="status">
+        <option value="">All Statuses</option>
+        {% for st in statuses %}
+          <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>
+            {{ st }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button type="submit" class="btn btn-dark flex-grow-1">
+        <i class="bi bi-funnel me-1"></i>Filter
+      </button>
+      <a
+        href="{{ url_for('applications.list_applications') }}"
+        class="btn btn-outline-secondary"
+      >
+        Reset
+      </a>
+    </div>
+  </div>
+</form>
+
+{% if applications %}
+  <div class="saas-card">
+    <div class="table-responsive">
+      <table class="table saas-table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Location</th>
+            <th>Applied Date</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for app_item in applications %}
+            <tr>
+              <td class="fw-semibold">{{ app_item["company_name"] }}</td>
+              <td>
+                <a
+                  href="{{ url_for('applications.application_details', app_id=app_item['application_id']) }}"
+                  class="text-decoration-none fw-medium text-dark"
+                >
+                  {{ app_item["job_title"] }}
+                </a>
+              </td>
+              <td class="text-muted small">{{ app_item["location"] or "—" }}</td>
+              <td class="text-muted small">{{ app_item["applied_date"] }}</td>
+              <td>{{ status_badge(app_item["status"]) }}</td>
+              <td class="text-end text-nowrap">
+                <a
+                  href="{{ url_for('applications.application_details', app_id=app_item['application_id']) }}"
+                  class="btn btn-sm btn-light border"
+                >
+                  View
+                </a>
+                <a
+                  href="{{ url_for('applications.edit_application', app_id=app_item['application_id']) }}"
+                  class="btn btn-sm btn-light border"
+                >
+                  Edit
+                </a>
+                <form
+                  method="post"
+                  action="{{ url_for('applications.delete_application', app_id=app_item['application_id']) }}"
+                  class="d-inline"
+                  data-confirm="Delete {{ app_item['company_name'] }} — {{ app_item['job_title'] }}? This will also remove its status history and interview rounds."
+                >
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger">
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <div class="saas-card p-5 text-center">
+    <div class="empty-state-icon mx-auto">
+      <i class="bi bi-kanban"></i>
+    </div>
+    {% if search or status_filter %}
+      <h2 class="h5 fw-semibold mb-2">No matching applications</h2>
+      <p class="text-muted small mb-4">
+        No job applications matched your current search or status filter.
+      </p>
+      <a
+        href="{{ url_for('applications.list_applications') }}"
+        class="btn btn-outline-secondary"
+      >
+        Clear Filters
+      </a>
+    {% else %}
+      <h2 class="h5 fw-semibold mb-2">You haven't added any applications yet.</h2>
+      <p class="text-muted small mb-4">
+        Start building your pipeline by logging your first job application.
+      </p>
+      <a
+        href="{{ url_for('applications.create_application') }}"
+        class="btn btn-primary px-4"
+      >
+        <i class="bi bi-plus-lg me-1"></i>Add Your First Application
+      </a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

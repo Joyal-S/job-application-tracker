@@ -1,0 +1,122 @@
+{% set ep = request.endpoint or '' %}
+
+{# Desktop Sidebar #}
+<aside class="app-sidebar d-none d-lg-flex">
+  <a class="sidebar-brand" href="{{ url_for('dashboard.dashboard') }}">
+    <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
+    <span>JobTracker</span>
+  </a>
+
+  <nav class="sidebar-nav" aria-label="Primary sidebar">
+    <a
+      class="sidebar-link {% if ep == 'dashboard.dashboard' %}active{% endif %}"
+      href="{{ url_for('dashboard.dashboard') }}"
+    >
+      <i class="bi bi-grid-1x2-fill"></i>
+      <span>Dashboard</span>
+    </a>
+    <a
+      class="sidebar-link {% if ep.startswith('applications.') %}active{% endif %}"
+      href="{{ url_for('applications.list_applications') }}"
+    >
+      <i class="bi bi-kanban-fill"></i>
+      <span>My Applications</span>
+    </a>
+    <a
+      class="sidebar-link {% if ep.startswith('interviews.') %}active{% endif %}"
+      href="{{ url_for('interviews.list_interviews') }}"
+    >
+      <i class="bi bi-calendar2-check-fill"></i>
+      <span>Interviews</span>
+    </a>
+    <a
+      class="sidebar-link {% if ep == 'dashboard.analytics' %}active{% endif %}"
+      href="{{ url_for('dashboard.analytics') }}"
+    >
+      <i class="bi bi-bar-chart-fill"></i>
+      <span>Analytics</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <button
+        type="submit"
+        class="sidebar-link w-100 border-0 bg-transparent text-start"
+      >
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Logout</span>
+      </button>
+    </form>
+  </div>
+</aside>
+
+{# Mobile Offcanvas Sidebar #}
+<div
+  class="offcanvas offcanvas-start app-sidebar-offcanvas d-lg-none"
+  tabindex="-1"
+  id="mobileSidebar"
+  aria-labelledby="mobileSidebarLabel"
+>
+  <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+    <a
+      class="sidebar-brand p-0 border-0"
+      id="mobileSidebarLabel"
+      href="{{ url_for('dashboard.dashboard') }}"
+    >
+      <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
+      <span>JobTracker</span>
+    </a>
+    <button
+      type="button"
+      class="btn-close btn-close-white"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column p-0">
+    <nav class="sidebar-nav" aria-label="Mobile sidebar">
+      <a
+        class="sidebar-link {% if ep == 'dashboard.dashboard' %}active{% endif %}"
+        href="{{ url_for('dashboard.dashboard') }}"
+      >
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+      </a>
+      <a
+        class="sidebar-link {% if ep.startswith('applications.') %}active{% endif %}"
+        href="{{ url_for('applications.list_applications') }}"
+      >
+        <i class="bi bi-kanban-fill"></i>
+        <span>My Applications</span>
+      </a>
+      <a
+        class="sidebar-link {% if ep.startswith('interviews.') %}active{% endif %}"
+        href="{{ url_for('interviews.list_interviews') }}"
+      >
+        <i class="bi bi-calendar2-check-fill"></i>
+        <span>Interviews</span>
+      </a>
+      <a
+        class="sidebar-link {% if ep == 'dashboard.analytics' %}active{% endif %}"
+        href="{{ url_for('dashboard.analytics') }}"
+      >
+        <i class="bi bi-bar-chart-fill"></i>
+        <span>Analytics</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button
+          type="submit"
+          class="sidebar-link w-100 border-0 bg-transparent text-start"
+        >
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Logout</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

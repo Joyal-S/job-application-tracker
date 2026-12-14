@@ -1,0 +1,5 @@
+{% macro status_badge(status_value) -%}
+  <span class="badge-status {{ status_badge_classes.get(status_value, 'badge-status-withdrawn') }}">
+    {{ status_value }}
+  </span>
+{%- endmacro %}

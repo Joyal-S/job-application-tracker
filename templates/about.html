@@ -1,36 +1,49 @@
 {% extends "base.html" %}
 
-{% block title %}About - Job Application Tracker{% endblock %}
+{% block title %}About - JobTracker{% endblock %}
 
 {% block content %}
-<div class="p-4 mb-4 bg-white rounded-3 border shadow-sm">
-  <h1 class="h2 mb-2">About Job Application Tracker</h1>
-  <p class="text-muted mb-0">
-    Version 1 is a clean, server-rendered web application built with Python,
-    Flask, Jinja2, and Bootstrap 5.
-  </p>
-</div>
+<div class="row justify-content-center py-3">
+  <div class="col-lg-9">
+    <div class="saas-card p-4 p-md-5 mb-4">
+      <span class="badge rounded-pill badge-status-applied mb-3 px-3 py-2">
+        About JobTracker
+      </span>
+      <h1 class="h2 fw-bold mb-2">Structured Career Progress Tracking</h1>
+      <p class="text-muted mb-0">
+        JobTracker is a server-rendered SaaS web application built with Python,
+        Flask, SQLite, Jinja2, and Bootstrap 5 to help candidates manage job
+        applications, interview preparation, and real search metrics.
+      </p>
+    </div>
 
-<section class="card border shadow-sm">
-  <div class="card-header bg-white fw-semibold">
-    Phase 1 Learning Goals
+    <div class="saas-card">
+      <div class="saas-card-header fw-semibold">
+        Architecture &amp; Engineering Highlights
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for goal in learning_goals %}
+          <li class="list-group-item px-4 py-3 d-flex align-items-start gap-3">
+            <span class="step-badge flex-shrink-0">0{{ loop.index }}</span>
+            <span class="pt-1">{{ goal }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="p-4 border-top d-flex flex-wrap gap-2">
+        {% if g.user %}
+          <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-primary btn-sm px-3">
+            Open Dashboard
+          </a>
+        {% else %}
+          <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm px-3">
+            Create Free Account
+          </a>
+        {% endif %}
+        <a href="{{ url_for('home') }}" class="btn btn-outline-secondary btn-sm px-3">
+          Back to Home
+        </a>
+      </div>
+    </div>
   </div>
-  <ul class="list-group list-group-flush">
-    {% for goal in learning_goals %}
-      <li class="list-group-item">
-        <span class="text-muted me-2">{{ loop.index }}.</span>
-        {{ goal }}
-      </li>
-    {% else %}
-      <li class="list-group-item text-muted">
-        No learning goals added yet.
-      </li>
-    {% endfor %}
-  </ul>
-  <div class="card-footer bg-white">
-    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('home') }}">
-      Back to Home
-    </a>
-  </div>
-</section>
+</div>
 {% endblock %}

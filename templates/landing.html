@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}JobTracker — Take Control of Your Job Search{% endblock %}
+
+{% block public_outer %}
+<div class="container pt-3">
+  {% include "components/flash_messages.html" %}
+</div>
+
+<section class="hero-section py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="badge rounded-pill badge-status-applied mb-3 px-3 py-2">
+          <i class="bi bi-stars me-1"></i>Built for focused job seekers
+        </span>
+        <h1 class="display-5 fw-bold tracking-tight mb-3">
+          Take Control of Your Job Search
+        </h1>
+        <p class="lead text-secondary mb-4">
+          Track applications, manage interviews and monitor your career progress
+          — all in one place.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          {% if g.user %}
+            <a
+              href="{{ url_for('dashboard.dashboard') }}"
+              class="btn btn-primary btn-lg px-4"
+            >
+              Go to Dashboard
+              <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a
+              href="{{ url_for('applications.list_applications') }}"
+              class="btn btn-outline-secondary btn-lg px-4"
+            >
+              My Applications
+            </a>
+          {% else %}
+            <a
+              href="{{ url_for('auth.register') }}"
+              class="btn btn-primary btn-lg px-4"
+            >
+              Get Started
+              <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a
+              href="{{ url_for('auth.login') }}"
+              class="btn btn-outline-secondary btn-lg px-4"
+            >
+              Login
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-preview-shell">
+          <div class="row g-0">
+            <div class="col-4 hero-preview-sidebar p-3 d-none d-sm-block">
+              <div class="d-flex align-items-center gap-2 text-white fw-semibold small mb-3">
+                <span class="brand-mark" style="width: 24px; height: 24px; font-size: 0.75rem;">
+                  <i class="bi bi-briefcase-fill"></i>
+                </span>
+                <span>JobTracker</span>
+              </div>
+              <div class="d-flex flex-column gap-1 small">
+                <div class="px-2 py-1 rounded bg-primary text-white">
+                  <i class="bi bi-grid-1x2 me-1"></i> Dashboard
+                </div>
+                <div class="px-2 py-1 text-white-50">
+                  <i class="bi bi-kanban me-1"></i> Applications
+                </div>
+                <div class="px-2 py-1 text-white-50">
+                  <i class="bi bi-calendar2-check me-1"></i> Interviews
+                </div>
+                <div class="px-2 py-1 text-white-50">
+                  <i class="bi bi-bar-chart me-1"></i> Analytics
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-8 p-3 bg-light">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fw-semibold small">Workspace Preview</span>
+                <span class="badge-status badge-status-offer">Active Pipeline</span>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <div class="saas-card p-2">
+                    <div class="text-muted" style="font-size: 0.7rem;">Applications</div>
+                    <div class="fw-bold fs-5">18</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="saas-card p-2">
+                    <div class="text-muted" style="font-size: 0.7rem;">Interviews</div>
+                    <div class="fw-bold fs-5 text-primary">5</div>
+                  </div>
+                </div>
+              </div>
+              <div class="saas-card p-2">
+                <div class="d-flex justify-content-between align-items-center py-1 border-bottom small">
+                  <span class="fw-medium">Backend Engineer</span>
+                  <span class="badge-status badge-status-interview">Interview</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-1 border-bottom small">
+                  <span class="fw-medium">Python Developer</span>
+                  <span class="badge-status badge-status-under-review">Under Review</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 small">
+                  <span class="fw-medium">Software Engineer</span>
+                  <span class="badge-status badge-status-offer">Offer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="py-5">
+  <div class="container py-lg-3">
+    <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+      <h2 class="h2 fw-bold mb-2">Everything you need to run your job search</h2>
+      <p class="text-muted mb-0">
+        Replace scattered spreadsheets with structured pipelines, interview prep,
+        and clear analytics.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for feat in features %}
+        <div class="col-md-6 col-lg-4">
+          <div class="saas-card p-4 h-100">
+            <div class="stat-icon stat-icon-blue mb-3">
+              <i class="bi {{ feat.icon }}"></i>
+            </div>
+            <h3 class="h6 fw-semibold mb-2">{{ feat.title }}</h3>
+            <p class="text-muted small mb-0">{{ feat.detail }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="py-5 bg-white border-top">
+  <div class="container py-lg-3">
+    <div class="text-center mx-auto mb-5" style="max-width: 580px;">
+      <h2 class="h2 fw-bold mb-2">How It Works</h2>
+      <p class="text-muted mb-0">
+        Start organizing your search in three simple steps.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for item in steps %}
+        <div class="col-md-4">
+          <div class="saas-card p-4 h-100">
+            <div class="step-badge mb-3">{{ item.step }}</div>
+            <h3 class="h6 fw-semibold mb-2">{{ item.title }}</h3>
+            <p class="text-muted small mb-0">{{ item.detail }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block content %}{% endblock %}

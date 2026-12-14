@@ -1,0 +1,72 @@
+{% set ep = request.endpoint or '' %}
+<nav class="navbar navbar-expand-lg public-navbar sticky-top">
+  <div class="container">
+    <a
+      class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark"
+      href="{{ url_for('home') }}"
+    >
+      <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
+      <span>JobTracker</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#publicNavbar"
+      aria-controls="publicNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="publicNavbar">
+      <ul class="navbar-nav me-auto ms-lg-4 gap-lg-2">
+        <li class="nav-item">
+          <a
+            class="nav-link {% if ep == 'home' %}active fw-semibold text-primary{% endif %}"
+            href="{{ url_for('home') }}"
+          >
+            Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('home') }}#features">Features</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link {% if ep == 'about' %}active fw-semibold text-primary{% endif %}"
+            href="{{ url_for('about') }}"
+          >
+            About
+          </a>
+        </li>
+      </ul>
+
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0">
+        {% if g.user %}
+          <span class="text-muted small me-2">
+            Signed in as <strong>{{ g.user["username"] }}</strong>
+          </span>
+          <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-primary btn-sm px-3">
+            Go to Dashboard
+          </a>
+          <form method="post" action="{{ url_for('auth.logout') }}" class="d-inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="btn btn-outline-secondary btn-sm">
+              Logout
+            </button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}" class="btn btn-link text-dark text-decoration-none fw-medium btn-sm px-2">
+            Login
+          </a>
+          <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm px-3">
+            Get Started
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

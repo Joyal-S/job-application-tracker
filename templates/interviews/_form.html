@@ -1,0 +1,91 @@
+<div class="mb-4">
+  <h2 class="h6 fw-semibold text-uppercase text-muted small mb-3">
+    Interview Schedule
+  </h2>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label for="round_name" class="form-label small fw-semibold">
+        Round Name <span class="text-danger">*</span>
+      </label>
+      <input
+        type="text"
+        class="form-control"
+        id="round_name"
+        name="round_name"
+        placeholder="e.g. Recruiter Screen, Technical Round 1"
+        value="{{ form_data['round_name']|default('') }}"
+        required
+      />
+    </div>
+    <div class="col-md-3">
+      <label for="scheduled_at" class="form-label small fw-semibold">
+        Date &amp; Time <span class="text-danger">*</span>
+      </label>
+      <input
+        type="datetime-local"
+        class="form-control"
+        id="scheduled_at"
+        name="scheduled_at"
+        value="{{ (form_data['scheduled_at']|default(''))|replace(' ', 'T') }}"
+        required
+      />
+    </div>
+    <div class="col-md-3">
+      <label for="mode" class="form-label small fw-semibold">Mode</label>
+      <select class="form-select" id="mode" name="mode">
+        <option value="">Select mode...</option>
+        {% for m in modes %}
+          <option value="{{ m }}" {% if form_data['mode'] == m %}selected{% endif %}>
+            {{ m }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4" />
+
+<div>
+  <h2 class="h6 fw-semibold text-uppercase text-muted small mb-3">
+    Preparation &amp; Feedback
+  </h2>
+  <div class="row g-3">
+    <div class="col-12">
+      <label for="preparation_notes" class="form-label small fw-semibold">
+        Preparation Topics &amp; Notes
+      </label>
+      <textarea
+        class="form-control"
+        id="preparation_notes"
+        name="preparation_notes"
+        rows="4"
+        placeholder="Topics to review, company research, system design concepts, or questions for the interviewer..."
+      >{{ form_data['preparation_notes']|default('') }}</textarea>
+    </div>
+    <div class="col-12">
+      <label for="interview_questions" class="form-label small fw-semibold">
+        Interview Questions
+      </label>
+      <textarea
+        class="form-control"
+        id="interview_questions"
+        name="interview_questions"
+        rows="3"
+        placeholder="Expected or asked technical/behavioral questions..."
+      >{{ form_data['interview_questions']|default('') }}</textarea>
+    </div>
+    <div class="col-12">
+      <label for="feedback" class="form-label small fw-semibold">
+        Interview Feedback &amp; Reflection
+      </label>
+      <textarea
+        class="form-control"
+        id="feedback"
+        name="feedback"
+        rows="3"
+        placeholder="What went well, interviewer feedback, or next follow-up steps..."
+      >{{ form_data['feedback']|default('') }}</textarea>
+    </div>
+  </div>
+</div>

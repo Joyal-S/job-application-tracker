@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error (500) - JobTracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-7 col-lg-5">
+    <div class="saas-card text-center p-5">
+      <div class="empty-state-icon mx-auto" style="background-color: #fee2e2; color: #b91c1c;">
+        <i class="bi bi-exclamation-octagon"></i>
+      </div>
+      <div class="text-muted small fw-semibold text-uppercase mb-1">Error 500</div>
+      <h1 class="h4 fw-bold mb-2">Something Went Wrong</h1>
+      <p class="text-muted small mb-4">
+        An unexpected error occurred on the server. Please try again later.
+      </p>
+      <a href="{{ url_for('home') }}" class="btn btn-primary btn-sm px-3">
+        Return Home
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

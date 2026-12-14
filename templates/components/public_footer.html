@@ -1,0 +1,29 @@
+<footer class="bg-white border-top mt-auto py-4">
+  <div class="container">
+    <div class="row gy-3 align-items-center">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center gap-2 fw-semibold mb-1">
+          <span class="brand-mark" style="width: 26px; height: 26px; font-size: 0.85rem;">
+            <i class="bi bi-briefcase-fill"></i>
+          </span>
+          <span>JobTracker</span>
+        </div>
+        <p class="text-muted small mb-0">
+          Track applications, manage interview rounds, and monitor your job search progress.
+        </p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <div class="d-flex flex-wrap justify-content-md-end gap-3 small mb-1">
+          <a href="{{ url_for('home') }}" class="text-muted text-decoration-none">Home</a>
+          <a href="{{ url_for('home') }}#features" class="text-muted text-decoration-none">Features</a>
+          <a href="{{ url_for('about') }}" class="text-muted text-decoration-none">About</a>
+          <a href="{{ url_for('auth.login') }}" class="text-muted text-decoration-none">Login</a>
+          <a href="{{ url_for('auth.register') }}" class="text-muted text-decoration-none">Get Started</a>
+        </div>
+        <div class="text-muted small">
+          &copy; 2026 JobTracker. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
